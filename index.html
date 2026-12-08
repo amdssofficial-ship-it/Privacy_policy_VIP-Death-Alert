@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+
+<title>Privacy Policy | VIP DEATH ALERT</title>
+
+<style>
+:root {
+    --red: #e50920;
+    --dark-red: #72000c;
+    --bg: #050505;
+    --card: #101010;
+    --text: #dedede;
+    --muted: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* Background atmosphere */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 0%,
+        rgba(180,0,20,0.15), transparent 55%),
+        radial-gradient(ellipse at 0% 100%,
+        rgba(100,0,0,0.12), transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -10px;
+    width: 3px;
+    height: 3px;
+    background: #e50920;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 10px #ff001e;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0;
+    }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.3; }
+    100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 75px 20px 55px;
+    background: linear-gradient(
+        180deg,
+        #180306 0%,
+        #090707 75%,
+        transparent 100%
+    );
+    border-bottom: 1px solid #4b1018;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 15px rgba(255,0,30,0.7));
+    animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes logoGlow {
+    from {
+        filter: drop-shadow(0 0 5px #70000a);
+    }
+    to {
+        filter: drop-shadow(0 0 25px #ff001e);
+    }
+}
+
+header h1 {
+    color: #fff;
+    font-size: clamp(25px, 5vw, 42px);
+    letter-spacing: 7px;
+    text-shadow: 0 0 18px rgba(255,0,30,0.5);
+}
+
+header h1 span {
+    color: var(--red);
+}
+
+header p {
+    color: #b3a0a0;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.header-line {
+    width: 100px;
+    height: 2px;
+    background: var(--red);
+    margin: 25px auto 0;
+    box-shadow: 0 0 15px var(--red);
+}
+
+/* Main */
+
+.container {
+    max-width: 900px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #aaa;
+}
+
+.updated {
+    display: inline-block;
+    color: #ff6877;
+    border: 1px solid #54101b;
+    background: #19090d;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+/* Policy cards */
+
+.policy-card {
+    background: linear-gradient(
+        145deg,
+        rgba(25,13,15,0.96),
+        rgba(12,12,12,0.98)
+    );
+    border: 1px solid #302024;
+    border-left: 3px solid #970013;
+    padding: 27px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    transition: 0.35s ease;
+    opacity: 0;
+    transform: translateY(22px);
+}
+
+.policy-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.policy-card:hover {
+    border-color: #9e1428;
+    box-shadow: 0 0 22px rgba(180,0,30,0.12);
+    transform: translateY(-3px);
+}
+
+.policy-card h2 {
+    color: #ff4357;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.policy-card p {
+    margin-bottom: 13px;
+    color: #c5c5c5;
+}
+
+.policy-card ul {
+    padding-left: 23px;
+    margin: 12px 0;
+}
+
+.policy-card li {
+    padding: 4px 0;
+    color: #c5c5c5;
+}
+
+strong {
+    color: #fff;
+}
+
+a {
+    color: #ff596b;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+a:hover {
+    color: #fff;
+    text-shadow: 0 0 8px red;
+}
+
+.notice {
+    background: #1a090c;
+    border: 1px solid #5e1721;
+    padding: 17px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+/* Back to top */
+
+.top-button {
+    display: block;
+    width: fit-content;
+    margin: 35px auto;
+    padding: 12px 25px;
+    color: #fff;
+    background: #3a0710;
+    border: 1px solid #d00020;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.top-button:hover {
+    background: #8e0017;
+    box-shadow: 0 0 20px rgba(255,0,30,0.4);
+}
+
+/* Footer */
+
+footer {
+    border-top: 1px solid #3b151b;
+    background: #090606;
+    text-align: center;
+    padding: 35px 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+footer .brand {
+    color: #ff344a;
+    letter-spacing: 4px;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+/* Mobile */
+
+@media(max-width:600px) {
+    header {
+        padding: 55px 15px 40px;
+    }
+
+    header h1 {
+        letter-spacing: 4px;
+    }
+
+    .container {
+        padding: 0 14px;
+        margin-top: 28px;
+    }
+
+    .policy-card {
+        padding: 20px;
+    }
+
+    .policy-card h2 {
+        font-size: 16px;
+    }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .policy-card {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<header id="top">
+
+    <!-- Replace with your actual logo URL if desired -->
+    <div class="logo-placeholder" aria-hidden="true">
+        <span style="font-size:65px; color:#e50920;
+        text-shadow:0 0 25px red;">☠</span>
+    </div>
+
+    <h1>VIP <span>DEATH</span> ALERT</h1>
+
+    <p>PRIVACY POLICY</p>
+
+    <div class="header-line"></div>
+
+</header>
+
+<main class="container">
+
+<div class="intro">
+    <div class="updated">
+        LAST UPDATED: DECEMBER 8, 2026
+    </div>
+
+    <p>
+        Your privacy matters to us. This policy explains
+        how VIP Death Alert handles information when
+        you use our application.
+    </p>
+</div>
+
+<section class="policy-card">
+<h2>01. INTRODUCTION</h2>
+
+<p>
+Memory Merchant IT Solution ("we", "our", or "us")
+respects your privacy.
+</p>
+
+<p>
+This Privacy Policy applies to the VIP Death Alert
+Android application and describes how information
+is handled while using its features.
+</p>
+
+<p>
+By using the application, you acknowledge this
+Privacy Policy.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>02. ABOUT THE APPLICATION</h2>
+
+<p>
+VIP Death Alert is an informational and historical
+entertainment application offering features such as:
+</p>
+
+<ul>
+<li>Daily historical information about famous deceased personalities.</li>
+<li>Historical biographies and personality photographs.</li>
+<li>Historical death records and timelines.</li>
+<li>World crime statistics and country comparisons.</li>
+<li>Interactive world maps and statistical visualizations.</li>
+<li>Suicide statistics and public health information.</li>
+<li>Horror-themed sounds, effects and visual experiences.</li>
+</ul>
+
+<p>
+Information is provided for historical, educational
+and general informational purposes.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>03. PERSONAL INFORMATION</h2>
+
+<p>
+VIP Death Alert does not require users to register,
+create an account or sign in to use its core features.
+</p>
+
+<p>
+The application is not designed to request personal
+details such as:
+</p>
+
+<ul>
+<li>Full name</li>
+<li>Phone number</li>
+<li>Email address</li>
+<li>Home address</li>
+<li>Contact lists</li>
+<li>Profile photographs</li>
+</ul>
+
+<p>
+We do not intentionally collect these details through
+the application's ordinary functionality.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>04. DEVICE PERMISSIONS</h2>
+
+<p>
+The application may use limited Android device
+capabilities to provide its features.
+</p>
+
+<ul>
+<li><strong>Internet:</strong> Used to retrieve historical information, photographs and publicly available statistics.</li>
+<li><strong>Notifications:</strong> Used for optional daily informational notifications when enabled.</li>
+<li><strong>Vibration:</strong> Used for optional horror effects and user interactions.</li>
+</ul>
+
+<p>
+The application does not require camera, microphone,
+contacts or precise location access for its described
+core features.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>05. THIRD-PARTY DATA SOURCES</h2>
+
+<p>
+VIP Death Alert may access publicly available
+information through external websites and data
+providers, including:
+</p>
+
+<ul>
+<li><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a></li>
+<li><a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a></li>
+<li><a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></li>
+<li><a href="https://data.unodc.org/" target="_blank" rel="noopener">UNODC</a></li>
+<li><a href="https://www.who.int/data" target="_blank" rel="noopener">World Health Organization</a></li>
+<li><a href="https://data.worldbank.org/" target="_blank" rel="noopener">World Bank</a></li>
+<li><a href="https://ourworldindata.org/" target="_blank" rel="noopener">Our World in Data</a></li>
+</ul>
+
+<p>
+When the application connects to external services,
+those providers may receive technical information
+such as IP addresses and request metadata.
+</p>
+
+<p>
+Such information is handled according to the
+respective third-party privacy policies. We do not
+control their independent data practices.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>06. HISTORICAL AND STATISTICAL INFORMATION</h2>
+
+<p>
+The application provides historical death records,
+crime statistics and public health information.
+</p>
+
+<p>
+Information may be obtained from official records,
+historical databases, research publications and
+third-party datasets.
+</p>
+
+<p>
+Statistical figures may be estimates or recorded
+figures depending on the source and reporting period.
+</p>
+
+<p>
+The application does not provide predictions of
+individual deaths, crimes or future incidents.
+Statistics should not be interpreted as live,
+individually verified incident counts.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>07. NOTIFICATIONS AND PREFERENCES</h2>
+
+<p>
+Users may enable or disable optional notifications
+through application settings and Android device
+settings.
+</p>
+
+<p>
+Preferences such as selected horror themes, sound
+settings and other application choices may be stored
+locally on the device.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>08. DATA SHARING</h2>
+
+<p>
+We do not sell users' personal information.
+</p>
+
+<p>
+We do not intentionally share personal information
+collected through the application's ordinary
+functionality with advertisers or marketing companies.
+</p>
+
+<p>
+External services may independently process
+technical information when their services are accessed.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>09. DATA STORAGE AND DELETION</h2>
+
+<p>
+Application preferences and cached historical
+information may be stored locally on your device.
+</p>
+
+<p>
+You can clear application data or uninstall the
+application through Android device settings.
+</p>
+
+<p>
+Information processed independently by external
+providers is subject to their own retention and
+deletion policies.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>10. CHILDREN'S PRIVACY</h2>
+
+<p>
+VIP Death Alert contains mature subject matter,
+including death, violence, crime and suicide-related
+historical and statistical information.
+</p>
+
+<p>
+The application is not specifically designed for
+children. Parents and guardians should consider
+the nature of the content before allowing children
+to use the application.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>11. SECURITY</h2>
+
+<p>
+We take reasonable measures to protect information
+handled by the application.
+</p>
+
+<p>
+However, no electronic storage system or internet
+transmission method can be guaranteed to be
+completely secure.
+</p>
+</section>
+
+<section class="policy-card">
+<h2>12. CHANGES TO THIS POLICY</h2>
+
+<p>
+We may update this Privacy Policy when application
+features, services or applicable requirements change.
+</p>
+
+<p>
+Updated versions will be published on this page
+with a revised Last Updated date.
+</p>
+
+</section>
+
+<section class="policy-card">
+<h2>13. CONTACT US</h2>
+
+<p>
+For questions or concerns about this Privacy Policy,
+you can contact us using the details below.
+</p>
+
+<div class="notice">
+<p><strong>Developer:</strong> Memory Merchant IT Solution</p>
+<p><strong>Application:</strong> VIP Death Alert</p>
+<p>
+<strong>Email:</strong>
+<a href="mailto:contactmemorymerchant@gmail.com">
+contactmemorymerchant@gmail.com
+</a>
+</p>
+</div>
+</section>
+
+<button class="top-button" onclick="window.scrollTo({
+top:0, behavior:'smooth'
+})">
+↑ BACK TO TOP
+</button>
+
+</main>
+
+<footer>
+    <div class="brand">VIP DEATH ALERT</div>
+    <p>Privacy Policy</p>
+    <p>© 2026 Memory Merchant IT Solution. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Animated background particles
+const particleContainer = document.getElementById("particles");
+
+for (let i = 0; i < 24; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration =
+        (8 + Math.random() * 12) + "s";
+    particle.style.animationDelay =
+        (Math.random() * 12) + "s";
+    particleContainer.appendChild(particle);
+}
+
+// Reveal policy sections while scrolling
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.08
+});
+
+document.querySelectorAll(".policy-card").forEach(card => {
+    observer.observe(card);
+});
+</script>
+
+</body>
+</html>
